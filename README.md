@@ -1,0 +1,79 @@
+# Random Value Generator
+
+A Python-based microservice capable of receiving requests for an "NPC" object of a specific category.
+
+### How It Works
+
+server.py runs as a server using a ZeroMQ REP socket.
+
+   * It listens for incoming requests via a TCP server connection.
+   * It sends back a random NPC object depending on the `biome` indicated in the request.
+   * Requests musts be made in valid JSON format.
+
+### Request formats
+To use the NPC Microservice, a client must send a JSON-formatted request which includes the following:
+
+1. `service_key` - identifies which service to use.
+2. `biome` - a string that will be used to filter the list of npc objects from which to randomly pull.
+
+### Making a Request
+
+1. Establish a ZeroMQ context object
+2. Create a socket w/ the context & establish connection on the host and port with 'socket = context.socket(zmq.REQ)'
+   * connection is currently set to target "tcp://localhost:5558"
+3. Create a valid JSON object in the format listed in the section above.
+4. Send the JSON object via 'socket.send_json()'
+
+#### Example Request
+```python
+import zmq
+
+context = zmq.Context()
+
+print("Connecting to server")
+socket = context.socket(zmq.REQ)
+socket.connect("tcp://localhost:55555")
+
+request = {
+   "service_key": "battle_logic",
+   "biome": "fields"
+}
+socket.send_json(request)
+```
+### Receiving a Response
+
+After having sent the data, assign a variable equal to 'socket.recv()'
+
+### Response Format
+
+```python
+response = {
+   'name': 'Goblin',
+   'health': 10,
+   'attack': 3,
+   'defense': 5,
+   'biome': 'fields'
+}
+```
+
+#### Example of Receiving
+```python
+response = socket.recv_json()
+```
+
+## Tech Stack
+
+Python 3.13
+
+ZeroMQ (pyzmq) — Microservice communication
+
+JSON — Data serialization for requests and responses
+
+### Author
+
+Joshua Hutson
+
+#### Author Note
+
+Currently, there is only one viable service key. Service key format was implemented to allow for modularity and future
+improvements/additions.
