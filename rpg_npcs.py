@@ -1,4 +1,4 @@
-enemies = [
+rpg_enemies = [
         {
             'name': 'Goblin',
             'health': 10,
