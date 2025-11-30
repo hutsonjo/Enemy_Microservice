@@ -1,4 +1,4 @@
-# Random Value Generator
+# NPC Microservice
 
 A Python-based microservice capable of receiving requests for an "NPC" object of a specific category.
 
@@ -7,22 +7,26 @@ A Python-based microservice capable of receiving requests for an "NPC" object of
 server.py runs as a server using a ZeroMQ REP socket.
 
    * It listens for incoming requests via a TCP server connection.
-   * It sends back a random NPC object depending on the `biome` indicated in the request.
+   * It sends back a random NPC dict depending on the `biome` indicated in the request.
    * Requests musts be made in valid JSON format.
+
+### Service keys
+
+`rpg`: Will search for npc dicts in rpg_npcs.py
 
 ### Request formats
 To use the NPC Microservice, a client must send a JSON-formatted request which includes the following:
 
 1. `service_key` - identifies which service to use.
-2. `biome` - a string that will be used to filter the list of npc objects from which to randomly pull.
+2. `biome` - a string that will be used to filter the list of npc dicts from which to randomly pull.
 
 ### Making a Request
 
 1. Establish a ZeroMQ context object
 2. Create a socket w/ the context & establish connection on the host and port with 'socket = context.socket(zmq.REQ)'
    * connection is currently set to target "tcp://localhost:5558"
-3. Create a valid JSON object in the format listed in the section above.
-4. Send the JSON object via 'socket.send_json()'
+3. Create a valid JSON in the format listed in the section above.
+4. Send the JSON via 'socket.send_json()'
 
 #### Example Request
 ```python
