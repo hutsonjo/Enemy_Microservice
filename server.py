@@ -27,4 +27,5 @@ while True:
         enemy = random.choice(possibilities)
         response = enemy
 
+    print(f"Sending response: {response}")
     socket.send_json(response)

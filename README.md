@@ -17,8 +17,9 @@ server.py runs as a server using a ZeroMQ REP socket.
 ### Request formats
 To use the NPC Microservice, a client must send a JSON-formatted request which includes the following:
 
-1. `service_key` - identifies which service to use.
-2. `biome` - a string that will be used to filter the list of npc dicts from which to randomly pull.
+1. `service_key` (string) - identifies which service to use.
+2. `data` (dict) - Contains the parameters for npc retrieval
+   * `biome` (string) - Will be used to filter the list of npc dicts from which to randomly pull.
 
 ### Making a Request
 
@@ -39,8 +40,9 @@ socket = context.socket(zmq.REQ)
 socket.connect("tcp://localhost:55555")
 
 request = {
-   "service_key": "battle_logic",
-   "biome": "fields"
+   "service_key": "rpg",
+   "data": {
+      "biome": "fields"}
 }
 socket.send_json(request)
 ```
